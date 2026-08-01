@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Fitting — Prorider</title>
+  <meta name="description" content="Talk to a Prorider fit specialist, book a studio visit, or find our Portland workshop.">
+  <meta name="theme-color" content="#0a1710">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('theme') || 'null') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      var l = JSON.parse(localStorage.getItem('lang') || '"en"');
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><i class="ph-fill ph-bicycle"></i></span>prorider<span class="logo-dot">.</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn cursor-toggle desk-only" aria-label="Toggle bike cursor" aria-pressed="true"><i class="ph ph-bicycle"></i></button>
+        <button class="icon-btn theme-toggle desk-only" aria-label="Toggle theme"><i class="ph ph-moon"></i></button>
+        <div class="lang-switch desk-only" data-lang-switch></div>
+        <button class="icon-btn cart-btn" aria-label="Your bag"><i class="ph ph-shopping-bag"></i><span class="cart-count">0</span></button>
+        <a href="login.html" class="btn btn-primary btn-sm magnetic desk-only">Login</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer">
+    <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div class="drawer-foot">
+      <button class="icon-btn theme-toggle" aria-label="Toggle theme"><i class="ph ph-moon"></i></button>
+      <div class="lang-switch lang-up" data-lang-switch></div>
+      <button class="icon-btn cursor-toggle" aria-label="Toggle bike cursor"><i class="ph ph-bicycle"></i></button>
+    </div>
+  </aside>
+
+  <header class="page-head">
+    <div class="container">
+      <nav class="breadcrumb"><a href="index.html">Home</a> <i class="ph ph-caret-right"></i> <span>Contact</span></nav>
+      <h1 class="display" data-reveal>Let's talk<br>about the ride.</h1>
+      <p class="lead mt-3" data-reveal data-reveal-delay="0.1">
+        Fit questions, warranty claims, or just want a second opinion before you commit —
+        a real mechanic answers, usually within a couple of hours.
+      </p>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top: var(--space-4)">
+    <div class="container">
+      <div class="split gap-lg">
+
+        <!-- ============ Left: details ============ -->
+        <div data-reveal="left">
+          <div class="map-frame" style="padding: 0;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.666992225301!2d-122.65620958444087!3d45.51675713908868!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54950a09e0fbbf5f%3A0xc48c08ec20220671!2s123%20SE%20Trailblazer%20Rd%2C%20Portland%2C%20OR%2097201!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <div class="grid grid-2 mt-4" style="gap:var(--space-2)">
+            <a href="tel:+15551234567" class="contact-card">
+              <i class="ph ph-phone"></i>
+              <div><div class="k">+1 (555) 123-4567</div><div class="v">Mon–Sat, 8am–7pm PT</div></div>
+            </a>
+            <a href="mailto:hello@prorider.com" class="contact-card">
+              <i class="ph ph-envelope-simple"></i>
+              <div><div class="k">hello@prorider.com</div><div class="v">Replies within 2 hours</div></div>
+            </a>
+            <div class="contact-card">
+              <i class="ph ph-storefront"></i>
+              <div><div class="k">Portland workshop</div><div class="v">Daily 9am–6pm</div></div>
+            </div>
+            <div class="contact-card">
+              <i class="ph ph-wrench"></i>
+              <div><div class="k">Free fitting</div><div class="v">Book any weekday</div></div>
+            </div>
+          </div>
+
+          <h3 class="mt-4">Follow the workshop</h3>
+          <div class="row mt-3">
+            <a href="#" class="icon-btn" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Strava"><i class="ph ph-strategy"></i></a>
+          </div>
+        </div>
+
+        <!-- ============ Right: form ============ -->
+        <div class="card spotlight" data-reveal="right">
+          <span class="eyebrow">Send a message</span>
+          <h3>We'll get back to you today.</h3>
+          <form data-validate data-success-title="Message sent"
+                data-success-text="A fit specialist will reply within a couple of hours."
+                action="https://formspree.io/f/placeholder" method="POST" novalidate class="mt-4">
+            <div class="grid grid-2" style="gap:0 var(--space-2)">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Name</label>
+                <input type="text" id="contact-name" name="name" class="form-control" required placeholder="Your name">
+                <div class="error-msg"></div>
+              </div>
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email</label>
+                <input type="email" id="contact-email" name="email" class="form-control" required placeholder="you@example.com">
+                <div class="error-msg"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-topic" class="form-label">What's it about?</label>
+              <select id="contact-topic" name="topic" class="form-control">
+                <option>Choosing a bike</option>
+                <option>Sizing &amp; fit</option>
+                <option>Order or delivery</option>
+                <option>Warranty or service</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" name="message" class="form-control" required placeholder="Tell us where you ride, how far, and what you're riding now."></textarea>
+              <div class="error-msg"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Send message <i class="ph ph-paper-plane-tilt"></i></button>
+            <p class="mono mt-3" style="color:var(--ink-faint);text-align:center">
+              <i class="ph ph-lock-simple"></i> We never share your details.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section section-tint">
+    <div class="container container-narrow">
+      <div class="text-center" data-reveal>
+        <span class="eyebrow">Before you write</span>
+        <h2>Quick answers</h2>
+      </div>
+      <div class="accordion mt-4" data-reveal>
+        <div class="acc-item open">
+          <button class="acc-head" aria-expanded="true">How fast do you reply? <i class="ph ph-plus"></i></button>
+          <div class="acc-body"><div><p>Within two hours on weekdays, and by the next morning at weekends. Warranty claims get picked up by a mechanic, not a support script.</p></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false">Can I visit the workshop? <i class="ph ph-plus"></i></button>
+          <div class="acc-body"><div><p>Yes — walk in any day between 9am and 6pm. If you'd like a full fitting session, book ahead so we can reserve a bay and a mechanic for the hour.</p></div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" aria-expanded="false">Do you service bikes you didn't sell? <i class="ph ph-plus"></i></button>
+          <div class="acc-body"><div><p>We do. Any make, any age. Bring it in and we'll quote before touching anything.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo"><span class="logo-mark"><i class="ph-fill ph-bicycle"></i></span>prorider<span class="logo-dot">.</span></a>
+          <p class="mt-3">Premium bikes for every terrain. Hand-built in Portland since 2009.</p>
+          <div class="footer-social">
+            <a href="#" class="icon-btn" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+            <a href="#" class="icon-btn" aria-label="Strava"><i class="ph ph-strategy"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="shop.html">Shop bikes</a></li>
+            <li><a href="home2.html">Home 2</a></li>
+            <li><a href="index.html#story">Our story</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping &amp; returns</a></li>
+            <li><a href="#">Size guide</a></li>
+            <li><a href="dashboard.html">My account</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>The dispatch</h4>
+          <p>New builds, ride reports and early access — twice a month, never more.</p>
+          <form class="input-inline mt-3" data-newsletter novalidate>
+            <input type="email" class="form-control" placeholder="you@example.com" aria-label="Email address" required>
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">PRORIDER</div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Prorider — Engineered in Portland, OR <!-- GA_TAG --></p>
+        <p>Privacy · Terms · Cookies</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   RTL overrides — layout mirrors when <html dir="rtl">
+   ========================================================================== */
+[dir="rtl"] { direction: rtl; }
+
+/* --- Drawer slides in from the left --- */
+[dir="rtl"] .drawer {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid var(--line);
+  transform: translateX(-105%);
+}
+[dir="rtl"] .drawer.open { transform: translateX(0); }
+[dir="rtl"] .drawer-links a { transform: translateX(-24px); }
+[dir="rtl"] .drawer.open .drawer-links a { transform: translateX(0); }
+[dir="rtl"] .drawer-links a::after { content: '\2190'; }
+
+/* --- Cart panel slides in from the left too --- */
+[dir="rtl"] .cart-panel {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid var(--line);
+  transform: translateX(-105%);
+}
+[dir="rtl"] .cart-panel.open { transform: translateX(0); }
+[dir="rtl"] .cart-line { animation-name: lineInRtl; }
+@keyframes lineInRtl {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: none; }
+}
+[dir="rtl"] .ship-opt .so-p { margin-left: 0; margin-right: auto; }
+
+/* --- Rules and arrows point the other way --- */
+[dir="rtl"] .eyebrow::before { order: 2; }
+[dir="rtl"] .btn i.ph-arrow-right,
+[dir="rtl"] .link-arrow i.ph-arrow-right,
+[dir="rtl"] .breadcrumb i.ph-caret-right { transform: scaleX(-1); }
+[dir="rtl"] .btn-primary:hover i.ph-arrow-right { transform: scaleX(-1) translateX(4px); }
+[dir="rtl"] .link-arrow:hover i { transform: scaleX(-1) translateX(4px); }
+[dir="rtl"] .footer-col ul a:hover { transform: translateX(-4px); }
+[dir="rtl"] .link-arrow { background-position: 100% 100%; }
+
+/* --- Marquee runs the other direction --- */
+[dir="rtl"] .marquee-track { animation-direction: reverse; }
+
+/* --- Absolutely positioned overlays --- */
+[dir="rtl"] .product-tag { left: auto; right: var(--space-2); }
+[dir="rtl"] .product-fav { right: auto; left: var(--space-2); }
+[dir="rtl"] .media-caption { left: auto; right: var(--space-3); }
+[dir="rtl"] .pw-toggle { right: auto; left: 10px; }
+[dir="rtl"] .cart-count { right: auto; left: -3px; }
+[dir="rtl"] .to-top { right: auto; left: var(--space-3); }
+[dir="rtl"] .toast-stack { right: auto; left: var(--space-3); }
+[dir="rtl"] .chip-1 { left: auto; right: -6%; }
+[dir="rtl"] .chip-2 { right: auto; left: -7%; }
+[dir="rtl"] .chip-3 { left: auto; right: 6%; }
+
+/* --- Tables and form text --- */
+[dir="rtl"] .specs-table th,
+[dir="rtl"] .specs-table td,
+[dir="rtl"] .data-table th,
+[dir="rtl"] .data-table td { text-align: right; }
+[dir="rtl"] .form-group { text-align: right; }
+[dir="rtl"] select.form-control {
+  background-position: left 1rem center;
+  padding-right: 1.1rem;
+  padding-left: 2.4rem;
+}
+[dir="rtl"] .acc-head { text-align: right; }
+[dir="rtl"] .feature { padding-right: 0; padding-left: var(--space-3); }
+
+/* --- Progress rail fills from the right --- */
+[dir="rtl"] .progress-rail i { margin-left: auto; }
+[dir="rtl"] .progress-rider i { transform: scaleX(-1); }
+
+/* --- Latin data inside Arabic copy ---
+   Measurements, prices, part numbers and model names stay in Latin script. In
+   an RTL paragraph the bidi algorithm splits "13.8 kg" into a number run and a
+   letter run either side of an RTL space, and renders it "kg 13.8". Resolving
+   each of these as its own paragraph puts them back in source order while
+   leaving genuinely Arabic siblings alone. */
+[dir="rtl"] .spec-chip .k,
+[dir="rtl"] .product-specs span,
+[dir="rtl"] .price,
+[dir="rtl"] .price-tag,
+[dir="rtl"] .stat-k,
+[dir="rtl"] .stat .stat-k,
+[dir="rtl"] .mono,
+[dir="rtl"] .order-no,
+[dir="rtl"] .cl-price,
+[dir="rtl"] .so-p,
+[dir="rtl"] .specs-table td,
+[dir="rtl"] .data-table td,
+[dir="rtl"] .meter-row .v,
+[dir="rtl"] .sum-row > span:last-child,
+[dir="rtl"] .sum-row > b { unicode-bidi: plaintext; }
+
+/* The bike cursor keeps its own orientation — it follows the pointer, not the text */
+[dir="rtl"] .bike-cursor { direction: ltr; }
+
+@media (max-width: 1180px) {
+  [dir="rtl"] .chip-1 { right: 4%; }
+  [dir="rtl"] .chip-2 { left: 4%; }
+}

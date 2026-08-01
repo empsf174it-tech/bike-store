@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Prorider</title>
+  <meta name="description" content="Sign in to your Prorider account to track orders, saved bikes and service bookings.">
+  <meta name="theme-color" content="#0a1710">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('theme') || 'null') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      var l = JSON.parse(localStorage.getItem('lang') || '"en"');
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="auth-container">
+
+    <!-- ============ Brand side ============ -->
+    <aside class="auth-aside">
+      <img class="auth-bg" src="https://images.unsplash.com/photo-1511994298241-608e28f14fde?auto=format&fit=crop&q=80&w=1400" alt="">
+      <a href="index.html" class="logo"><span class="logo-mark"><i class="ph-fill ph-bicycle"></i></span>prorider<span class="logo-dot">.</span></a>
+      <div>
+        <blockquote>"They spent an hour on the phone getting my fit right. Nobody does that any more."</blockquote>
+        <div class="who">David R. — Weekend adventurer</div>
+      </div>
+      <div class="row" style="gap:var(--space-4)">
+        <div><div class="stat-k" style="font-family:var(--font-display);font-size:1.6rem">12k+</div><div class="who">Riders</div></div>
+        <div><div class="stat-k" style="font-family:var(--font-display);font-size:1.6rem">4.9</div><div class="who">Rating</div></div>
+        <div><div class="stat-k" style="font-family:var(--font-display);font-size:1.6rem">17</div><div class="who">Years</div></div>
+      </div>
+    </aside>
+
+    <!-- ============ Form side ============ -->
+    <main class="auth-panel">
+      <div class="auth-box" data-reveal>
+        <a href="index.html" class="link-arrow" style="margin-bottom:var(--space-4)"><i class="ph ph-arrow-left"></i> Back to store</a>
+        <h1>Welcome back.</h1>
+        <p>Sign in to track orders, saved bikes and service bookings.</p>
+
+        <form data-validate data-success-title="Signed in"
+              data-success-text="Taking you to your dashboard." action="#" method="POST" novalidate>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" required placeholder="you@example.com" autocomplete="email">
+            <div class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="password" class="form-control" required placeholder="Your password" autocomplete="current-password">
+              <button type="button" class="pw-toggle" aria-label="Show password"><i class="ph ph-eye"></i></button>
+            </div>
+            <div class="error-msg"></div>
+          </div>
+          <div class="row" style="justify-content:space-between;margin-bottom:var(--space-3)">
+            <label class="checkbox-label"><input type="checkbox"> Keep me signed in</label>
+            <a href="#" class="link-arrow" style="font-size:var(--micro)">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Sign in <i class="ph ph-arrow-right"></i></button>
+        </form>
+
+        <div class="auth-divider">or continue with</div>
+
+        <div class="social-login">
+          <button class="btn btn-outline btn-block"><i class="ph ph-google-logo"></i> Google</button>
+          <button class="btn btn-outline btn-block"><i class="ph ph-apple-logo"></i> Apple</button>
+        </div>
+
+        <p class="mt-4" style="text-align:center">
+          New to Prorider? <a href="register.html" style="color:var(--accent);font-weight:500">Create an account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div class="lang-switch lang-float lang-up" data-lang-switch></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

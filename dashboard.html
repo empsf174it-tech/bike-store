@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account — Prorider</title>
+  <meta name="description" content="Track orders, saved bikes and service appointments in your Prorider account.">
+  <meta name="theme-color" content="#0a1710">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('theme') || 'null') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      var l = JSON.parse(localStorage.getItem('lang') || '"en"');
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><i class="ph-fill ph-bicycle"></i></span>prorider<span class="logo-dot">.</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn cursor-toggle desk-only" aria-label="Toggle bike cursor" aria-pressed="true"><i class="ph ph-bicycle"></i></button>
+        <button class="icon-btn theme-toggle desk-only" aria-label="Toggle theme"><i class="ph ph-moon"></i></button>
+        <div class="lang-switch desk-only" data-lang-switch></div>
+        <button class="icon-btn cart-btn" aria-label="Your bag"><i class="ph ph-shopping-bag"></i><span class="cart-count">0</span></button>
+        <a href="dashboard.html" class="btn btn-outline btn-sm desk-only"><i class="ph ph-user"></i> John</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer">
+    <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+    </nav>
+    <div class="drawer-foot">
+      <button class="icon-btn theme-toggle" aria-label="Toggle theme"><i class="ph ph-moon"></i></button>
+      <div class="lang-switch lang-up" data-lang-switch></div>
+      <button class="icon-btn cursor-toggle" aria-label="Toggle bike cursor"><i class="ph ph-bicycle"></i></button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="container dashboard-layout">
+
+      <!-- ============ Sidebar ============ -->
+      <aside class="sidebar" data-reveal="left">
+        <div class="sidebar-user">
+          <div class="avatar"><i class="ph ph-user"></i></div>
+          <h4 style="margin-bottom:2px">John Doe</h4>
+          <span class="mono" style="color:var(--ink-faint)">Member since 2024</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li><a href="#overview" class="active" data-tab="overview"><i class="ph ph-squares-four"></i> Overview</a></li>
+          <li><a href="#orders" data-tab="orders"><i class="ph ph-package"></i> Orders</a></li>
+          <li><a href="#saved-bikes" data-tab="saved-bikes"><i class="ph ph-heart"></i> Saved bikes</a></li>
+          <li><a href="#service" data-tab="service"><i class="ph ph-wrench"></i> Service</a></li>
+          <li><a href="#addresses" data-tab="addresses"><i class="ph ph-map-pin"></i> Addresses</a></li>
+          <li><a href="#settings" data-tab="settings"><i class="ph ph-gear"></i> Settings</a></li>
+          <li><a href="login.html" class="danger"><i class="ph ph-sign-out"></i> Sign out</a></li>
+        </ul>
+      </aside>
+
+      <!-- ============ Content ============ -->
+      <div class="dashboard-content" style="flex:1;">
+        
+        <!-- Overview Tab -->
+        <div id="tab-overview" class="tab-content">
+          <div class="section-head" style="margin-bottom:var(--space-4)" data-reveal>
+            <div class="head-copy">
+              <span class="eyebrow">Overview</span>
+              <h2>Morning, John.</h2>
+              <p>Your Trailblazer is due its first free service in 12 days.</p>
+            </div>
+            <a href="shop.html" class="btn btn-primary btn-sm magnetic">Shop new arrivals <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="grid grid-4" style="margin-bottom:var(--space-5)">
+            <div class="stat-card" data-reveal>
+              <div class="ico"><i class="ph ph-package"></i></div>
+              <div class="big" data-count="2">2</div>
+              <div class="lbl">Active orders</div>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="ico"><i class="ph ph-heart"></i></div>
+              <div class="big" data-count="4">4</div>
+              <div class="lbl">Saved bikes</div>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="ico"><i class="ph ph-wrench"></i></div>
+              <div class="big" data-count="1">1</div>
+              <div class="lbl">Service booked</div>
+            </div>
+            <div class="stat-card" data-reveal>
+              <div class="ico"><i class="ph ph-medal"></i></div>
+              <div class="big" data-count="840">840</div>
+              <div class="lbl">Reward points</div>
+            </div>
+          </div>
+
+          <!-- Orders Summary -->
+          <div class="section-head" style="margin-bottom:var(--space-3)" data-reveal>
+            <div class="head-copy"><h3 style="margin:0">Recent orders</h3></div>
+            <a href="#orders" class="link-arrow" onclick="document.querySelector('.sidebar-menu a[data-tab=orders]').click()">All orders <i class="ph ph-arrow-right"></i></a>
+          </div>
+          <div class="card table-wrapper" style="padding:0;margin-bottom:var(--space-4);" data-reveal>
+            <table class="data-table" style="min-width:640px">
+              <thead>
+                <tr><th>Order</th><th>Date</th><th>Item</th><th>Status</th><th>Total</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">#PR-9021</td>
+                  <td>Oct 15, 2026</td>
+                  <td>Trailblazer Pro X</td>
+                  <td><span class="pill pill-ok"><i class="ph-fill ph-circle" style="font-size:.5em"></i> Delivered</span></td>
+                  <td class="mono">$3,499.00</td>
+                  <td><a href="#" class="link-arrow" style="font-size:var(--micro)">View</a></td>
+                </tr>
+                <tr>
+                  <td class="mono">#PR-9044</td>
+                  <td>Nov 02, 2026</td>
+                  <td>Carbon bottle cage ×2</td>
+                  <td><span class="pill pill-wait"><i class="ph-fill ph-circle" style="font-size:.5em"></i> In transit</span></td>
+                  <td class="mono">$78.00</td>
+                  <td><a href="#" class="link-arrow" style="font-size:var(--micro)">Track</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="tab-orders" class="tab-content" style="display:none;">
+          <div class="section-head" style="margin-bottom:var(--space-4)">
+            <div class="head-copy">
+              <span class="eyebrow">Your Purchases</span>
+              <h2>Order History</h2>
+              <p>Manage and track your recent orders.</p>
+            </div>
+          </div>
+          <div class="card table-wrapper" style="padding:0;" data-reveal>
+            <table class="data-table" style="min-width:640px">
+              <thead>
+                <tr><th>Order</th><th>Date</th><th>Item</th><th>Status</th><th>Total</th><th></th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">#PR-9021</td>
+                  <td>Oct 15, 2026</td>
+                  <td>Trailblazer Pro X</td>
+                  <td><span class="pill pill-ok"><i class="ph-fill ph-circle" style="font-size:.5em"></i> Delivered</span></td>
+                  <td class="mono">$3,499.00</td>
+                  <td><a href="#" class="link-arrow" style="font-size:var(--micro)">View</a></td>
+                </tr>
+                <tr>
+                  <td class="mono">#PR-9044</td>
+                  <td>Nov 02, 2026</td>
+                  <td>Carbon bottle cage ×2</td>
+                  <td><span class="pill pill-wait"><i class="ph-fill ph-circle" style="font-size:.5em"></i> In transit</span></td>
+                  <td class="mono">$78.00</td>
+                  <td><a href="#" class="link-arrow" style="font-size:var(--micro)">Track</a></td>
+                </tr>
+                <tr>
+                  <td class="mono">#PR-8842</td>
+                  <td>Sep 02, 2026</td>
+                  <td>Annual service</td>
+                  <td><span class="pill pill-ok"><i class="ph-fill ph-circle" style="font-size:.5em"></i> Completed</span></td>
+                  <td class="mono">$45.00</td>
+                  <td><a href="#" class="link-arrow" style="font-size:var(--micro)">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Saved Bikes Tab -->
+        <div id="tab-saved-bikes" class="tab-content" style="display:none;">
+          <div class="section-head" style="margin-bottom:var(--space-4)">
+            <div class="head-copy">
+              <span class="eyebrow">Wishlist</span>
+              <h2>Saved Bikes</h2>
+              <p>Bikes you've saved for later.</p>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card spotlight" style="text-align:left; align-items: stretch; padding:var(--space-3);">
+              <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&q=80&w=800" alt="Trailblazer Pro X" style="height:200px; object-fit:cover; border-radius:var(--radius); width:100%;">
+              <div style="padding:var(--space-2) 0;">
+                <h4 style="text-align:left;">Trailblazer Pro X</h4>
+                <div class="mono" style="color:var(--accent); font-weight:600; margin-bottom:var(--space-2);">$3,499.00</div>
+                <p style="text-align:left; font-size:var(--small); color:var(--ink-faint);">Full suspension mountain bike built for rugged trails.</p>
+                <div style="display:flex; gap:0.5rem; margin-top:var(--space-3);">
+                  <a href="product-detail.html" class="btn btn-primary btn-sm">Configure</a>
+                  <button class="btn btn-outline btn-sm text-danger" onclick="this.closest('.card').remove()"><i class="ph ph-trash"></i> Remove</button>
+                </div>
+              </div>
+            </div>
+            <div class="card spotlight" style="text-align:left; align-items: stretch; padding:var(--space-3);">
+              <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=80&w=800" alt="Gravel Grinder 500" style="height:200px; object-fit:cover; border-radius:var(--radius); width:100%;">
+              <div style="padding:var(--space-2) 0;">
+                <h4 style="text-align:left;">Gravel Grinder 500</h4>
+                <div class="mono" style="color:var(--accent); font-weight:600; margin-bottom:var(--space-2);">$2,899.00</div>
+                <p style="text-align:left; font-size:var(--small); color:var(--ink-faint);">Lightweight carbon gravel bike for speed and gravel paths.</p>
+                <div style="display:flex; gap:0.5rem; margin-top:var(--space-3);">
+                  <a href="product-detail.html" class="btn btn-primary btn-sm">Configure</a>
+                  <button class="btn btn-outline btn-sm text-danger" onclick="this.closest('.card').remove()"><i class="ph ph-trash"></i> Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Tab -->
+        <div id="tab-service" class="tab-content" style="display:none;">
+          <div class="section-head" style="margin-bottom:var(--space-4)">
+            <div class="head-copy">
+              <span class="eyebrow">Maintenance</span>
+              <h2>Service & Maintenance</h2>
+              <p>Book tune-ups and track maintenance history.</p>
+            </div>
+          </div>
+          <div class="grid grid-2" style="gap:var(--space-4);">
+            <!-- Book service form -->
+            <form class="card spotlight" data-validate data-success-title="Service Booked" data-success-text="We will confirm your slot shortly." action="#" novalidate style="align-items:stretch; text-align:left; padding:var(--space-3);">
+              <h3 style="margin-bottom:var(--space-2); text-align:left;">Book a Service</h3>
+              <div class="form-group">
+                <label for="service-bike" class="form-label">Select Bike</label>
+                <select id="service-bike" class="form-control" required>
+                  <option value="Trailblazer Pro X">Trailblazer Pro X</option>
+                  <option value="Gravel Grinder 500">Gravel Grinder 500</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="service-type" class="form-label">Service Type</label>
+                <select id="service-type" class="form-control" required>
+                  <option value="tuneup">First Free Tune-Up (500 miles)</option>
+                  <option value="overhaul">Annual Suspension Overhaul</option>
+                  <option value="drivetrain">Drivetrain Clean & Adjust</option>
+                </select>
+              </div>
+              <div class="grid grid-2" style="gap:0 var(--space-2)">
+                <div class="form-group">
+                  <label for="service-date" class="form-label">Date</label>
+                  <input type="date" id="service-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="service-time" class="form-label">Time</label>
+                  <input type="time" id="service-time" class="form-control" required>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary mt-3" style="align-self:flex-start;">Request Slot</button>
+            </form>
+            
+            <!-- Service history -->
+            <div class="card spotlight" style="align-items:stretch; text-align:left; padding:var(--space-3);">
+              <h3 style="margin-bottom:var(--space-3); text-align:left;">Service History</h3>
+              <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:var(--space-2);">
+                <li style="border-bottom:1px solid var(--border-color); padding-bottom:var(--space-1);">
+                  <div style="display:flex; justify-content:space-between;">
+                    <strong>Annual service</strong>
+                    <span class="pill pill-ok" style="font-size:var(--micro)">Completed</span>
+                  </div>
+                  <div style="font-size:var(--small); color:var(--ink-faint);">Sep 02, 2026 · $45.00</div>
+                </li>
+                <li>
+                  <div style="display:flex; justify-content:space-between;">
+                    <strong>Overview Check</strong>
+                    <span class="pill pill-ok" style="font-size:var(--micro)">Completed</span>
+                  </div>
+                  <div style="font-size:var(--small); color:var(--ink-faint);">Jun 15, 2025 · Free</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Addresses Tab -->
+        <div id="tab-addresses" class="tab-content" style="display:none;">
+          <div class="section-head" style="margin-bottom:var(--space-4)">
+            <div class="head-copy">
+              <span class="eyebrow">Locations</span>
+              <h2>Addresses</h2>
+              <p>Manage your shipping and billing addresses.</p>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card spotlight" style="align-items:stretch; text-align:left; padding:var(--space-3);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:var(--space-2);">
+                <h4 style="margin:0;">Shipping Address</h4>
+                <a href="#" style="color:var(--accent); font-weight:500; font-size:var(--small);"><i class="ph ph-pencil-simple"></i> Edit</a>
+              </div>
+              <p style="text-align:left; margin:0; line-height:1.4;">
+                John Doe<br>
+                123 Trailblazer Rd<br>
+                Portland, OR 97201<br>
+                United States
+              </p>
+            </div>
+            <div class="card spotlight" style="align-items:stretch; text-align:left; padding:var(--space-3);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:var(--space-2);">
+                <h4 style="margin:0;">Billing Address</h4>
+                <a href="#" style="color:var(--accent); font-weight:500; font-size:var(--small);"><i class="ph ph-pencil-simple"></i> Edit</a>
+              </div>
+              <p style="text-align:left; margin:0; line-height:1.4;">
+                John Doe<br>
+                123 Trailblazer Rd<br>
+                Portland, OR 97201<br>
+                United States
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="tab-settings" class="tab-content" style="display:none;">
+          <div class="section-head" style="margin-bottom:var(--space-4)">
+            <div class="head-copy">
+              <span class="eyebrow">Preferences</span>
+              <h2>Account Settings</h2>
+              <p>Update your personal information and security settings.</p>
+            </div>
+          </div>
+          
+          <h3 style="margin-bottom:var(--space-3); text-align:left;" data-reveal>Account details</h3>
+          <form class="card spotlight" data-validate data-success-title="Details saved"
+                data-success-text="Your account has been updated." action="#" novalidate data-reveal style="align-items:stretch; margin-bottom:var(--space-4);">
+            <div class="grid grid-2" style="gap:0 var(--space-3)">
+              <div class="form-group">
+                <label for="fname" class="form-label">First name</label>
+                <input type="text" id="fname" class="form-control" required value="John">
+                <div class="error-msg"></div>
+              </div>
+              <div class="form-group">
+                <label for="lname" class="form-label">Last name</label>
+                <input type="text" id="lname" class="form-control" required value="Doe">
+                <div class="error-msg"></div>
+              </div>
+            </div>
+            <div class="grid grid-2" style="gap:0 var(--space-3)">
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" required value="john.doe@example.com">
+                <div class="error-msg"></div>
+              </div>
+              <div class="form-group">
+                <label for="height" class="form-label">Height (for fitting)</label>
+                <input type="text" id="height" class="form-control" value="178 cm">
+                <div class="error-msg"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3" style="align-self:flex-start">Save changes</button>
+          </form>
+
+          <h3 style="margin-bottom:var(--space-3); text-align:left;" data-reveal>Change Password</h3>
+          <form class="card spotlight" data-validate data-success-title="Password Updated" data-success-text="Your password has been changed." action="#" novalidate data-reveal style="align-items:stretch;">
+            <div class="form-group">
+              <label for="current-pwd" class="form-label">Current Password</label>
+              <input type="password" id="current-pwd" class="form-control" required placeholder="••••••••">
+              <div class="error-msg"></div>
+            </div>
+            <div class="grid grid-2" style="gap:0 var(--space-3)">
+              <div class="form-group">
+                <label for="password" class="form-label">New Password</label>
+                <input type="password" id="password" class="form-control" required placeholder="Min 8 characters">
+                <div class="error-msg"></div>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                <input type="password" id="confirmPassword" class="form-control" required placeholder="Min 8 characters">
+                <div class="error-msg"></div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary mt-3" style="align-self:flex-start">Update Password</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuLinks = document.querySelectorAll('.sidebar-menu a[data-tab]');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      menuLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetTab = link.getAttribute('data-tab');
+
+          // Update active link class
+          menuLinks.forEach(item => item.classList.remove('active'));
+          link.classList.add('active');
+
+          // Toggle content panels
+          tabContents.forEach(content => {
+            if (content.id === `tab-${targetTab}`) {
+              content.style.display = 'block';
+            } else {
+              content.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Handle hash route changes on load (e.g. #orders)
+      const hash = window.location.hash.substring(1);
+      if (hash) {
+        const link = document.querySelector(`.sidebar-menu a[data-tab="${hash}"]`);
+        if (link) link.click();
+      }
+    });
+  </script>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

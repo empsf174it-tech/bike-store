@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trail lost (404) — Prorider</title>
+  <meta name="description" content="This page doesn't exist. Let's get you back on route.">
+  <meta name="theme-color" content="#0a1710">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('theme') || 'null') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      var l = JSON.parse(localStorage.getItem('lang') || '"en"');
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-mark"><i class="ph-fill ph-bicycle"></i></span>prorider<span class="logo-dot">.</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home2.html">Home 2</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn cursor-toggle desk-only" aria-label="Toggle bike cursor" aria-pressed="true"><i class="ph ph-bicycle"></i></button>
+        <button class="icon-btn theme-toggle desk-only" aria-label="Toggle theme"><i class="ph ph-moon"></i></button>
+        <div class="lang-switch desk-only" data-lang-switch></div>
+        <button class="icon-btn cart-btn" aria-label="Your bag"><i class="ph ph-shopping-bag"></i><span class="cart-count">0</span></button>
+        <a href="login.html" class="btn btn-primary btn-sm magnetic desk-only">Login</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="ph ph-list"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer">
+    <button class="icon-btn drawer-close" id="drawer-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
+    <nav class="drawer-links">
+      <a href="index.html">Home</a>
+      <a href="home2.html">Home 2</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="login.html">Login</a>
+    </nav>
+    <div class="drawer-foot">
+      <button class="icon-btn theme-toggle" aria-label="Toggle theme"><i class="ph ph-moon"></i></button>
+      <div class="lang-switch lang-up" data-lang-switch></div>
+      <button class="icon-btn cursor-toggle" aria-label="Toggle bike cursor"><i class="ph ph-bicycle"></i></button>
+    </div>
+  </aside>
+
+  <main class="hero" style="min-height:88svh">
+    <div class="glow glow-accent" style="width:520px;height:520px;top:-10%;right:-6%"></div>
+    <div class="container text-center">
+      <div class="err-num" data-reveal="zoom">404</div>
+      <h2 class="mt-3" data-reveal>Trail lost.</h2>
+      <p class="lead mt-3" data-reveal data-reveal-delay="0.1" style="margin-inline:auto">
+        This page took a wrong turn at the switchback. The good news is that everything
+        else is exactly where you left it.
+      </p>
+      <div class="row row-center mt-4" data-reveal data-reveal-delay="0.2">
+        <a href="index.html" class="btn btn-primary btn-lg magnetic">Back to home <i class="ph ph-arrow-right"></i></a>
+        <a href="shop.html" class="btn btn-outline btn-lg">Browse bikes</a>
+      </div>
+      <p class="mono mt-4" style="color:var(--ink-faint)" data-reveal data-reveal-delay="0.3">
+        <i class="ph ph-lifebuoy"></i> Need a hand? <a href="contact.html" style="color:var(--accent)">Talk to us</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none">
+        <p>&copy; 2026 Prorider — Engineered in Portland, OR <!-- GA_TAG --></p>
+        <p>Privacy · Terms · Cookies</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

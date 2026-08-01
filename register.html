@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — Prorider</title>
+  <meta name="description" content="Join Prorider for early access to new builds, saved bikes and free fitting sessions.">
+  <meta name="theme-color" content="#0a1710">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('theme') || 'null') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      var l = JSON.parse(localStorage.getItem('lang') || '"en"');
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('data-lang', l);
+      document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="auth-container">
+
+    <aside class="auth-aside">
+      <img class="auth-bg" src="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?auto=format&fit=crop&q=80&w=1400" alt="">
+      <a href="index.html" class="logo"><span class="logo-mark"><i class="ph-fill ph-bicycle"></i></span>prorider<span class="logo-dot">.</span></a>
+      <div>
+        <blockquote>"The Trailblazer changed how I ride technical descents. Absurdly composed for the money."</blockquote>
+        <div class="who">Alex M. — Pro MTB rider</div>
+      </div>
+      <ul class="check-list" style="margin:0">
+        <li><i class="ph-fill ph-check-circle"></i> <span style="color:rgba(255,255,255,.75)">Early access to new builds</span></li>
+        <li><i class="ph-fill ph-check-circle"></i> <span style="color:rgba(255,255,255,.75)">Free annual service on any Prorider</span></li>
+        <li><i class="ph-fill ph-check-circle"></i> <span style="color:rgba(255,255,255,.75)">Saved bikes across every device</span></li>
+      </ul>
+    </aside>
+
+    <main class="auth-panel">
+      <div class="auth-box" data-reveal>
+        <a href="index.html" class="link-arrow" style="margin-bottom:var(--space-4)"><i class="ph ph-arrow-left"></i> Back to store</a>
+        <h1>Join the club.</h1>
+        <p>It takes about thirty seconds.</p>
+
+        <form data-validate data-success-title="Account created"
+              data-success-text="Check your inbox to confirm your email." action="#" method="POST" novalidate>
+          <div class="form-group">
+            <label for="name" class="form-label">Full name</label>
+            <input type="text" id="name" class="form-control" required placeholder="Alex Morgan" autocomplete="name">
+            <div class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" required placeholder="you@example.com" autocomplete="email">
+            <div class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="password" class="form-control" required placeholder="At least 8 characters"
+                     autocomplete="new-password" data-strength="pwMeter">
+              <button type="button" class="pw-toggle" aria-label="Show password"><i class="ph ph-eye"></i></button>
+            </div>
+            <div class="pw-strength" id="pwMeter"><i></i></div>
+            <div class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword" class="form-label">Confirm password</label>
+            <div class="pw-wrap">
+              <input type="password" id="confirmPassword" class="form-control" required placeholder="Repeat your password" autocomplete="new-password">
+              <button type="button" class="pw-toggle" aria-label="Show password"><i class="ph ph-eye"></i></button>
+            </div>
+            <div class="error-msg"></div>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" required> I agree to the Terms &amp; Conditions and Privacy Policy
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Create account <i class="ph ph-arrow-right"></i></button>
+        </form>
+
+        <div class="auth-divider">or continue with</div>
+
+        <div class="social-login">
+          <button class="btn btn-outline btn-block"><i class="ph ph-google-logo"></i> Google</button>
+          <button class="btn btn-outline btn-block"><i class="ph ph-apple-logo"></i> Apple</button>
+        </div>
+
+        <p class="mt-4" style="text-align:center">
+          Already a member? <a href="login.html" style="color:var(--accent);font-weight:500">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div class="lang-switch lang-float lang-up" data-lang-switch></div>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
