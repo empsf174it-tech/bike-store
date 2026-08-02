@@ -315,9 +315,9 @@ strong, b { font-weight: 600; color: var(--ink); }
 .section-head h2 { margin-bottom: var(--space-1); }
 
 .grid { display: grid; gap: var(--space-4); }
-.grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-.grid-3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.grid-4 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .gap-lg { gap: var(--space-5); }
 
 .text-center { text-align: center; }
@@ -697,6 +697,13 @@ strong, b { font-weight: 600; color: var(--ink); }
 .lang-switch.lang-float .lang-btn {
   background: var(--bg-elevated);
   box-shadow: var(--shadow);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.lang-switch.lang-float .lang-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 /* Mirror the popover when the page flips to Arabic */
@@ -1102,8 +1109,25 @@ select.form-control { cursor: pointer; appearance: none;
   background-position: right 1rem center;
   padding-right: 2.4rem;
 }
+input[type="date"],
+input[type="time"] {
+  padding-right: 0.8rem;
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity var(--t-fast);
+  margin: 0;
+  padding: 2px;
+}
+input[type="date"]::-webkit-calendar-picker-indicator:hover,
+input[type="time"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
 .form-control.error { border-color: #e0463c; box-shadow: 0 0 0 4px rgba(224, 70, 60, 0.1); }
 .form-control.success { border-color: #2f9e5f; }
+
 .error-msg {
   color: #e0463c;
   font-size: var(--micro);
@@ -1483,6 +1507,7 @@ select.form-control { cursor: pointer; appearance: none;
 .cta h2 { color: #fff; }
 .cta p { color: rgba(255, 255, 255, 0.78); max-width: 52ch; margin-inline: auto; }
 .cta .eyebrow { color: rgba(255, 255, 255, 0.66); }
+.cta .btn { min-width: 220px; justify-content: center; }
 
 /* --- Accordion (FAQ) --- */
 .accordion { border-top: 1px solid var(--line); }
@@ -2184,12 +2209,12 @@ select.form-control { cursor: pointer; appearance: none;
 }
 .cursor-dot.ready { opacity: 1; }
 .cursor-dot.hot {
-  width: 46px; height: 46px;
-  margin: -23px 0 0 -23px;
+  width: 40px; height: 40px;
+  margin: -20px 0 0 -20px;
   background: transparent;
   border-color: var(--accent);
 }
-.cursor-dot.text { width: 3px; height: 26px; border-radius: 2px; margin: -13px 0 0 -1.5px; }
+.cursor-dot.text { width: 3px; height: 24px; border-radius: 2px; margin: -12px 0 0 -1.5px; }
 
 .dust {
   position: fixed;
@@ -2589,21 +2614,63 @@ body.bike-cursor-on * { cursor: none !important; }
   transition: opacity 0.6s var(--ease), visibility 0.6s;
 }
 .preloader.done { opacity: 0; visibility: hidden; }
-.preloader .pl-inner { display: grid; justify-items: center; gap: var(--space-3); }
-.preloader .wheel-spin {
-  width: 54px; height: 54px;
+.preloader.done .pl-inner { transform: translateY(-10px); }
+.preloader .pl-inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  transition: transform 0.6s var(--ease);
+}
+
+/* Rolling wheel */
+.preloader .pl-wheel {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.preloader .pl-wheel svg {
+  display: block;
+  animation: spin 1.15s linear infinite;
+}
+.preloader .pl-tyre { fill: none; stroke: var(--line-strong); stroke-width: 2.6; }
+.preloader .pl-rim  { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.preloader .pl-spoke { stroke: var(--ink-faint); stroke-width: 1; opacity: 0.55; }
+.preloader .pl-hub { fill: var(--accent); }
+
+/* Accent arc sweeping the rim, counter to the wheel so it reads as motion */
+.preloader .pl-arc {
+  position: absolute;
+  width: 76px; height: 76px;
   border-radius: 50%;
-  border: 2px solid var(--line-strong);
+  border: 2.6px solid transparent;
   border-top-color: var(--accent);
-  animation: spin 0.8s linear infinite;
+  animation: spin 0.75s var(--ease-in-out) infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
 .preloader .pl-word {
   font-family: var(--font-mono);
   font-size: var(--micro);
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--ink-faint);
+}
+
+/* Progress bar */
+.preloader .pl-bar {
+  width: 180px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+.preloader .pl-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--grad-accent);
+  transition: width 0.3s var(--ease);
 }
 
 /* Magnetic wrapper */
@@ -2659,6 +2726,102 @@ body.bike-cursor-on * { cursor: none !important; }
 :root:not([data-lang="en"]) .badge { text-transform: none; }
 
 /* ==========================================================================
+   12b. Centred content pages
+   --------------------------------------------------------------------------
+   Opt in per page with <body class="centered">. Everything inside the hero,
+   page head and content sections is centred, while the navbar, drawer and
+   footer keep the site-wide alignment so the chrome matches every other page.
+   ========================================================================== */
+body.centered .hero,
+body.centered .page-head,
+body.centered .section,
+body.centered .section-sm,
+body.centered main { text-align: center; }
+
+/* Flex rows that would otherwise stay pinned to the start edge */
+body.centered .hero .eyebrow,
+body.centered .page-head .eyebrow,
+body.centered .section .eyebrow,
+body.centered .badge,
+body.centered .breadcrumb,
+body.centered .hero-actions,
+body.centered .hero-stats,
+body.centered .section .row,
+body.centered .product-specs,
+body.centered .product-foot,
+body.centered .quote-card .stars,
+body.centered .quote-who { justify-content: center; }
+
+/* Blocks capped to a reading width need auto margins to sit in the middle */
+body.centered .hero-copy,
+body.centered .lead,
+body.centered .section-head .head-copy,
+body.centered .acc-body p { margin-inline: auto; }
+
+/* Center-block layout for checklist with left-aligned bullet items */
+body.centered .check-list {
+  max-width: 480px;
+  margin: var(--space-3) auto var(--space-4);
+  text-align: left;
+}
+body.centered .check-list li {
+  justify-content: flex-start;
+}
+
+/* Section heads stack instead of pushing the title and link to the edges */
+body.centered .section-head {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Numbered feature cards: even padding now that the copy is centred */
+body.centered .feature { padding-inline: var(--space-2); }
+
+
+/* Crew tiles carry no arrow, so centre their caption; category tiles keep theirs */
+body.centered .tile-body:not(:has(.tile-go)) { justify-content: center; }
+
+/* Featured Grid Custom Layout */
+.featured-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.why-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+.team-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1023px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .featured-grid > *:nth-child(3) {
+    grid-column: span 2;
+    justify-self: center;
+    width: calc(50% - (var(--space-4) / 2));
+  }
+  .split { grid-template-columns: 1fr; gap: var(--space-4); }
+  .split-media { max-width: 540px; margin-inline: auto; order: 2; }
+  .split-media + * { order: 1; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+  .featured-grid > *:nth-child(3) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: 100%;
+  }
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    13. Media queries & motion
    ========================================================================== */
 @media (max-width: 1180px) {
@@ -2668,7 +2831,6 @@ body.bike-cursor-on * { cursor: none !important; }
   .chip-1 { left: 4%; }
   .chip-2 { right: 4%; }
   .chip-3 { display: none; }
-  .split { grid-template-columns: 1fr; gap: var(--space-4); }
   .product-layout { grid-template-columns: 1fr; gap: var(--space-5); }
   .shop-layout { grid-template-columns: 1fr; }
   .filter-panel { position: static; }
@@ -2684,6 +2846,7 @@ body.bike-cursor-on * { cursor: none !important; }
   .auth-container { grid-template-columns: 1fr; }
   .auth-aside { display: none; }
   .section { padding: var(--space-6) 0; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 768px) {
@@ -2704,6 +2867,15 @@ body.bike-cursor-on * { cursor: none !important; }
   .hero-actions .btn { width: 100%; }
   .stats-strip { grid-template-columns: 1fr; }
   .footer-word { font-size: 3.4rem; }
+  .why-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .featured-grid { grid-template-columns: 1fr; }
+  .featured-grid > *:nth-child(3) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: 100%;
+  }
+  .cta .btn { min-width: 0; width: 100%; }
 }
 
 /* Touch / coarse pointers never get the custom cursor */

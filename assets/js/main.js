@@ -36,15 +36,56 @@
   /* ========================================================================
      2. Injected chrome — every page gets it without extra markup
      ======================================================================== */
-  // Preloader (injected immediately so it covers the remaining page load)
+  // Preloader (injected immediately so it covers the remaining page load).
+  // A spoked wheel rolls while a bar creeps toward 92%, then snaps to full the
+  // moment the page finishes — the crawl means the bar never sits frozen on a
+  // slow asset, and the snap makes the finish read as a finish.
   const preloader = document.createElement('div');
   preloader.className = 'preloader';
+
+  const plSpokes = (() => {
+    const out = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 6) * i;
+      const dx = (Math.cos(a) * 22).toFixed(2), dy = (Math.sin(a) * 22).toFixed(2);
+      out.push('<line class="pl-spoke" x1="' + -dx + '" y1="' + -dy + '" x2="' + dx + '" y2="' + dy + '"/>');
+    }
+    return out.join('');
+  })();
+
   preloader.innerHTML =
-    '<div class="pl-inner"><div class="wheel-spin"></div><div class="pl-word">Prorider</div></div>';
+    '<div class="pl-inner">' +
+      '<div class="pl-wheel">' +
+        '<svg width="76" height="76" viewBox="-30 -30 60 60" aria-hidden="true">' +
+          '<circle class="pl-tyre" r="25"/>' +
+          '<circle class="pl-rim" r="22"/>' +
+          plSpokes +
+          '<circle class="pl-hub" r="3.2"/>' +
+        '</svg>' +
+        '<span class="pl-arc"></span>' +
+      '</div>' +
+      '<div class="pl-word">Prorider</div>' +
+      '<div class="pl-bar"><i></i></div>' +
+    '</div>';
+  preloader.setAttribute('role', 'status');
+  preloader.setAttribute('aria-label', 'Loading');
   document.body.appendChild(preloader);
 
-  const dismissPreloader = () => preloader.classList.add('done');
-  window.addEventListener('load', () => setTimeout(dismissPreloader, 260));
+  const plFill = preloader.querySelector('.pl-bar i');
+  let plPct = 0;
+  const setPl = (v) => {
+    plPct = Math.min(100, Math.max(plPct, v)); // progress only ever moves forward
+    plFill.style.width = plPct + '%';
+  };
+  const plCrawl = setInterval(() => setPl(plPct + (92 - plPct) * 0.12), 90);
+
+  const dismissPreloader = () => {
+    if (preloader.classList.contains('done')) return;
+    clearInterval(plCrawl);
+    setPl(100);
+    setTimeout(() => preloader.classList.add('done'), 240);
+  };
+  window.addEventListener('load', () => setTimeout(dismissPreloader, 160));
   setTimeout(dismissPreloader, 2200); // hard ceiling — never trap the page
 
   // Marquee — duplicate the content so the loop is seamless. This runs now
@@ -107,6 +148,15 @@
     let bikeCursor = null;
     let cursorEnabled = false;
 
+    // Rendered footprint of the rig. The artwork is a 60×40 viewBox, so these
+    // numbers set how big the bike draws; BIKE_DROP and DUST_BACK are derived
+    // from them so the pointer stays on the saddle and the dust keeps landing
+    // behind the rear wheel whenever the size is retuned.
+    const BIKE_W = 64;
+    const BIKE_H = 44;
+    const BIKE_DROP = Math.round(BIKE_H * 0.19); // ride just below the pointer
+    const DUST_BACK = Math.round(BIKE_W * 0.29); // rear wheel contact patch
+
     function buildBike() {
       const wrap = document.createElement('div');
       wrap.className = 'bike-cursor';
@@ -124,7 +174,7 @@
       };
 
       wrap.innerHTML =
-        '<svg width="76" height="52" viewBox="-30 -20 60 40">' +
+        '<svg width="' + BIKE_W + '" height="' + BIKE_H + '" viewBox="-30 -20 60 40">' +
           '<g class="rig">' +
             '<g class="wheel-g" data-wheel="rear">' +
               '<circle class="wheel" cx="-15" cy="6" r="8"/>' + spokes(-15, 6, 8) +
@@ -199,7 +249,7 @@
         for (let i = 0; i < count; i++) {
           const d = document.createElement('div');
           d.className = 'dust';
-          d.style.left = (x - 22 * state.dir + (Math.random() * 10 - 5)) + 'px';
+          d.style.left = (x - DUST_BACK * state.dir + (Math.random() * 10 - 5)) + 'px';
           d.style.top  = (y + 8 + (Math.random() * 6 - 3)) + 'px';
           d.style.setProperty('--dx', (-state.dir * (10 + Math.random() * 22)).toFixed(1) + 'px');
           d.style.setProperty('--dy', (-(8 + Math.random() * 20)).toFixed(1) + 'px');
@@ -232,7 +282,7 @@
 
         // Offset so the bike rides just below the pointer instead of covering it
         wrap.style.transform =
-          'translate3d(' + (state.bx - 38) + 'px,' + (state.by - 10) + 'px,0)';
+          'translate3d(' + (state.bx - BIKE_W / 2) + 'px,' + (state.by - BIKE_DROP) + 'px,0)';
         rig.style.transform =
           'rotate(' + state.rot.toFixed(2) + 'deg) scaleX(' + state.dir + ')' +
           (wrap.classList.contains('hot') ? ' rotate(-14deg) scale(1.1)' : '') +
