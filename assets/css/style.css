@@ -509,7 +509,7 @@ strong, b { font-weight: 600; color: var(--ink); }
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: -0.05em;
-  color: var(--ink);
+  color: var(--accent);
   flex: none;
 }
 .logo .logo-mark {
@@ -767,15 +767,7 @@ strong, b { font-weight: 600; color: var(--ink); }
 .drawer.open .drawer-links a:nth-child(4) { transition-delay: 0.23s; }
 .drawer.open .drawer-links a:nth-child(5) { transition-delay: 0.28s; }
 .drawer.open .drawer-links a:nth-child(6) { transition-delay: 0.33s; }
-.drawer-links a::after {
-  content: '\2192';
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: all var(--transition);
-  color: var(--accent);
-}
 .drawer-links a:hover { color: var(--accent); }
-.drawer-links a:hover::after { opacity: 1; transform: translateX(0); }
 .drawer-links a.active { color: var(--accent); }
 .drawer-foot {
   margin-top: auto;
@@ -1555,6 +1547,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   border-radius: var(--radius);
   padding: var(--space-3);
   box-shadow: var(--shadow-sm);
+  text-align: left;
 }
 .filter-group { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 .filter-group:last-of-type { border-bottom: none; }
@@ -1566,7 +1559,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   color: var(--ink-faint);
   margin-bottom: var(--space-2);
 }
-.chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: flex-start; }
 .chip {
   padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
@@ -1826,7 +1819,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
   background: linear-gradient(180deg, rgba(10, 23, 16, 0.72), rgba(10, 23, 16, 0.9)),
               radial-gradient(500px circle at 20% 80%, rgba(255, 90, 31, 0.3), transparent 60%);
 }
-.auth-aside .logo { color: #fff; }
+.auth-aside .logo { color: var(--accent); }
 .auth-aside blockquote {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 2.6vw, 2.2rem);
@@ -2109,7 +2102,7 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 }
 .footer p, .footer a { color: rgba(246, 243, 236, 0.6); }
 .footer a:hover { color: var(--accent); }
-.footer .logo { color: var(--sand); }
+.footer .logo { color: var(--accent); }
 .footer-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
@@ -2750,7 +2743,7 @@ body.centered .section .row,
 body.centered .product-specs,
 body.centered .product-foot,
 body.centered .quote-card .stars,
-body.centered .quote-who { justify-content: center; }
+body.centered .quote-who { justify-content: center; text-align: left; }
 
 /* Blocks capped to a reading width need auto margins to sit in the middle */
 body.centered .hero-copy,

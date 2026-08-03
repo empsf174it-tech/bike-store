@@ -730,7 +730,7 @@
             '<i class="ph ph-shopping-bag"></i>' +
             '<h4>Your bag is empty</h4>' +
             '<p>Nothing in here yet. Go and find something worth riding.</p>' +
-            '<a href="shop.html" class="btn btn-primary">Browse bikes <i class="ph ph-arrow-right"></i></a>' +
+            '<a href="shop.html" class="btn btn-primary">Browse bikes</a>' +
           '</div></div>';
       }
 
@@ -759,7 +759,7 @@
       return '<div class="cart-body">' + lines + '</div>' +
         '<div class="cart-foot">' + summaryHtml() +
           '<button class="btn btn-primary btn-block btn-lg mt-3" data-co-go="details">' +
-            'Checkout <i class="ph ph-arrow-right"></i></button>' +
+            'Checkout</button>' +
           '<div class="trust-row" style="border:none;padding-top:.8rem;margin-top:.4rem">' +
             '<span><i class="ph ph-truck"></i> Free standard delivery</span>' +
             '<span><i class="ph ph-arrows-clockwise"></i> 30-day swap</span>' +
@@ -792,7 +792,7 @@
         '</form></div>' +
         '<div class="cart-foot">' +
           '<button class="btn btn-primary btn-block btn-lg" data-co-submit="details">' +
-            'Continue to delivery <i class="ph ph-arrow-right"></i></button>' +
+            'Continue to delivery</button>' +
           '<button class="btn btn-ghost btn-block mt-3" data-co-go="bag">' +
             '<i class="ph ph-arrow-left"></i> Back to bag</button>' +
         '</div>';
@@ -818,7 +818,7 @@
         '</div>' +
         '<div class="cart-foot">' + summaryHtml() +
           '<button class="btn btn-primary btn-block btn-lg mt-3" data-co-go="payment">' +
-            'Continue to payment <i class="ph ph-arrow-right"></i></button>' +
+            'Continue to payment</button>' +
           '<button class="btn btn-ghost btn-block mt-3" data-co-go="details">' +
             '<i class="ph ph-arrow-left"></i> Back to details</button>' +
         '</div>';

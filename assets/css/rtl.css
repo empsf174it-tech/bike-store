@@ -14,7 +14,6 @@
 [dir="rtl"] .drawer.open { transform: translateX(0); }
 [dir="rtl"] .drawer-links a { transform: translateX(-24px); }
 [dir="rtl"] .drawer.open .drawer-links a { transform: translateX(0); }
-[dir="rtl"] .drawer-links a::after { content: '\2190'; }
 
 /* --- Cart panel slides in from the left too --- */
 [dir="rtl"] .cart-panel {
@@ -99,6 +98,9 @@
 
 /* The bike cursor keeps its own orientation — it follows the pointer, not the text */
 [dir="rtl"] .bike-cursor { direction: ltr; }
+[dir="rtl"] .quote-who { text-align: right; }
+[dir="rtl"] .filter-panel { text-align: right; }
+[dir="rtl"] .filter-panel .chip-row { justify-content: flex-start; }
 
 @media (max-width: 1180px) {
   [dir="rtl"] .chip-1 { right: 4%; }

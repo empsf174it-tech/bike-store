@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Background -->
+  <rect width="32" height="32" rx="8" fill="#10241a"/>
+  <!-- Bicycle Icon (similar to Phosphor ph-bicycle) -->
+  <path d="M8 24C11.3137 24 14 21.3137 14 18C14 14.6863 11.3137 12 8 12C4.68629 12 2 14.6863 2 18C2 21.3137 4.68629 24 8 24Z" stroke="#ff5a1f" stroke-width="2" stroke-miterlimit="10"/>
+  <path d="M24 24C27.3137 24 30 21.3137 30 18C30 14.6863 27.3137 12 24 12C20.6863 12 18 14.6863 18 18C18 21.3137 20.6863 24 24 24Z" stroke="#ff5a1f" stroke-width="2" stroke-miterlimit="10"/>
+  <path d="M8 18L14.5 9.5H21.5L24 18" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5 24L17 14" stroke="#ff5a1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14.5 9.5L12.5 7H10" stroke="#ff5a1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.5 9.5L20 6.5H23" stroke="#ff5a1f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
