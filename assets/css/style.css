@@ -2039,12 +2039,19 @@ input[type="time"]::-webkit-calendar-picker-indicator:hover {
 .contact-card {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  justify-content: center;
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
   transition: all var(--transition);
+}
+.contact-card-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 220px;
+  text-align: left;
 }
 .contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--line-strong); }
 .contact-card i { font-size: 1.4rem; color: var(--accent); flex: none; }
